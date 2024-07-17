@@ -11,8 +11,8 @@ The simplest way to learn it is check a code of existing plugins. Below some tip
    `outInfo16` is an output string that will be shown in the left bottom corner. Max length is `255`.<br>
    `outExt16` defines a file extension when the value will be saved as a file e.g. `txt`.<br>
 2. You can free resources in `int __stdcall close (HWND hPluginWnd)` - function.
-3. Plugins have priority (high priority plugins are loaded first). To set the plugin priority use `int __stdcall getPriority ()`. It's recommended to allow to user to change the priority via ini-file.
-4. All standard plugins use ini-file to store their settings (often it's only a priority).
+3. Plugins have a priority (high priority plugins are loaded first). To set the plugin priority implement `int __stdcall getPriority ()`. It's recommended to allow to user to change the priority via ini-file.
+4. All standard plugins use ini-file to store their settings (often it has just a priority).
    Typical ini-file for `plugin-name` is below (don't forget to provide a section):
    ```
    [plugin-name]
