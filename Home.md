@@ -19,3 +19,36 @@ The simplest way to learn it is check a code of existing plugins. Below some tip
    priority=10
    another-option=ABC
    ```
+5. Keep in mind: Windows UI uses `UTF16LE` (wchar_t). It means that each symbol is stored in 2 bytes. The recommended codepage for SQLite3 is `UTF8` where each symbol required 1-4 bytes. To convert betweem `UTF16` and `UTF8` you can use the next functions:
+```
+#define UNICODE
+#define _UNICODE
+...
+TCHAR* utf8to16(const char* in) {
+	TCHAR *out;
+	if (!in || strlen(in) == 0) {
+		out = (TCHAR*)calloc (1, sizeof (TCHAR));
+	} else  {
+		DWORD size = MultiByteToWideChar(CP_UTF8, 0, in, -1, NULL, 0);
+		out = (TCHAR*)calloc (size, sizeof (TCHAR));
+		MultiByteToWideChar(CP_UTF8, 0, in, -1, out, size);
+	}
+	return out;
+}
+
+char* utf16to8(const TCHAR* in) {
+	char* out;
+	if (!in || _tcslen(in) == 0) {
+		out = (char*)calloc (1, sizeof(char));
+	} else  {
+		int len = WideCharToMultiByte(CP_UTF8, 0, in, -1, NULL, 0, 0, 0);
+		out = (char*)calloc (len, sizeof(char));
+		WideCharToMultiByte(CP_UTF8, 0, in, -1, out, len, 0, 0);
+	}
+	return out;
+}
+...
+TCHAR* str = utf8to16("Привет мир");
+_tprintf(str); // do smth with UTF16-string
+free(str); // release memory
+```
