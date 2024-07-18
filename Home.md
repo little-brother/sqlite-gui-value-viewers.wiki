@@ -1,7 +1,12 @@
 # What is a value viewer
+You can store in a database any data, especially in BLOBs. Typical usage is to store images or json. Viewer plugins provide a convenient way to view value contents e.g. with `pdf`-plugin you can preview pdf-content or with `audio`-plugin listen an audio data.<br>
+ 
+![изображение](https://github.com/user-attachments/assets/23c83970-6228-4620-baa0-d962754d6483)
+
+The plugin system inspired by [Total Commander](https://www.ghisler.com/)-plugins and [this DataGrip request](https://youtrack.jetbrains.com/issue/DBE-1084). At this time plugins are used only to view values, but later it may be extended to edit operation. 
 
 # How to create own plugin
-The simplest way to learn it is check a code of existing plugins. Below some tips.
+If you store some specific values e.g. binary structures or in own text format, then it's a good idea to make own plugin for them. The simplest way to learn it is check a code of existing plugins. Below some tips.
 1. Each plugin have to implement one function
    ```
    HWND __stdcall view (HWND hParentWnd, const unsigned char* data, int dataLen, int dataType, TCHAR* outInfo16, TCHAR* outExt16)
