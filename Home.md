@@ -11,7 +11,7 @@ If you store some specific values e.g. binary structures or in own text format, 
    ```
    HWND __stdcall view (HWND hParentWnd, const unsigned char* data, int dataLen, int dataType, TCHAR* outInfo16, TCHAR* outExt16)
    ```
-   `hParentWnd` is a dialog window handle.<br>
+   `hParentWnd` is a parent window handle. You have to create a child window inside it.<br>
    `data`, `dataLen` and `dataType` represent a value. `dataType` is one of `SQLITE_TEXT` or `SQLITE_BLOB`. If `dataType` equals to `SQLITE_TEXT` then `data` contains TCHAR/wchar_t-string.<br>
    `outInfo16` is an output string that will be shown in the left bottom corner. Max length is `255`.<br>
    `outExt16` defines a file extension when the value will be saved as a file e.g. `txt`.<br>
